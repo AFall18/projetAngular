@@ -1,0 +1,24 @@
+<div class="container mt-4">
+  <h2>Liste des Produits</h2>
+  <button class="btn btn-primary mb-3" [routerLink]="['/add']">Ajouter</button>
+
+  <table class="table table-bordered">
+    <thead>
+    <tr>
+      <th>ID</th><th>Nom</th><th>Description</th><th>Prix</th><th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let p of products">
+      <td>{{p.id}}</td>
+      <td>{{p.name}}</td>
+      <td>{{p.description}}</td>
+      <td>{{p.price}} €</td>
+      <td>
+        <button class="btn btn-warning btn-sm" (click)="editProduct(p.id!)">Modifier</button>
+        <button class="btn btn-danger btn-sm" (click)="deleteProduct(p.id!)">Supprimer</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
